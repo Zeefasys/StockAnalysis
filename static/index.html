@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Stock Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+    <div class="container">
+        <header>
+            <h1>Pro Stock Analyzer</h1>
+            <p class="subtitle">Precision Market Data at Your Fingertips</p>
+        </header>
+
+        <main>
+            <section class="control-panel glass">
+                <form id="analyzeForm">
+                    <div class="input-group">
+                        <label for="ticker">Stock Ticker</label>
+                        <input type="text" id="ticker" name="ticker" placeholder="e.g. AAPL" required
+                            autocomplete="off">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="timestamp">Target Timestamp</label>
+                        <input type="datetime-local" id="timestamp" name="timestamp" required step="1">
+                        <!-- 'step=1' allows seconds selection which is handy for ISO precision -->
+                    </div>
+
+                    <div class="input-group">
+                        <label for="interval">Time Interval</label>
+                        <select id="interval" name="interval">
+                            <option value="1m">1 Minute</option>
+                            <option value="5m">5 Minutes</option>
+                            <option value="15m">15 Minutes</option>
+                            <option value="30m">30 Minutes</option>
+                            <option value="1h">1 Hour</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label for="beforeRange">Pre-Event (Mins)</label>
+                            <input type="number" id="beforeRange" name="beforeRange" value="60" min="1" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="afterRange">Post-Event (Mins)</label>
+                            <input type="number" id="afterRange" name="afterRange" value="10" min="1" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cta-button">
+                        <span id="btnText">Analyze Stock</span>
+                        <div id="loader" class="spinner" style="display: none;"></div>
+                    </button>
+                </form>
+            </section>
+
+            <section id="resultsSection" class="results-panel glass hidden">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <div class="time-range-badges">
+                        <span class="badge" id="rangeStart"></span>
+                        <span class="arrow">→</span>
+                        <span class="badge active" id="rangeTarget"></span>
+                        <span class="arrow">→</span>
+                        <span class="badge" id="rangeEnd"></span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="stockChart"></canvas>
+                </div>
+
+                <div class="table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Price (Close)</th>
+                                <th>Volume</th>
+                                <th>Avg Vol (14d)</th>
+                                <th>ATR (14)</th>
+                                <th>Acc Vol</th>
+                                <th>Vol History (14d)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js?v=7"></script>
+</body>
+
+</html>
